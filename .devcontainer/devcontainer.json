@@ -1,0 +1,12 @@
+{
+  "name": "sticker-mcp",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "postStartCommand": "bash -c 'mkdir -p data; [ -d node_modules ] || npm install; [ -d dist ] || npm run build; nohup npm start > /tmp/sticker.log 2>&1 < /dev/null &'",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "sticker",
+      "visibility": "public"
+    }
+  }
+}
